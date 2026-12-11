@@ -9,7 +9,6 @@ import {
     SiTailwindcss,
     SiGit,
     SiPostman,
-    SiFigma,
 } from "react-icons/si";
 
 export const resume = {
