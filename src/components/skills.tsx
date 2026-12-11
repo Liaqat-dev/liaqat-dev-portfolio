@@ -1,38 +1,25 @@
-'use client';
-
 import {resume} from '@/data/resume';
-import {motion} from 'framer-motion';
 
 export default function Skills() {
     return (
-        <section id="skills" className="py-16 bg-gradient-to-bl from-gray-800 via-black to-gray-950 text-white">
-            <motion.div
-                initial={{opacity: 0, y: 30}}
-                whileInView={{opacity: 1, y: 0}}
-                transition={{duration: 0.6}}
-                viewport={{once: true}}
-                className="max-w-4xl mx-auto px-4 text-center"
-            >
-                <h2 className="text-3xl sm:text-4xl font-bold mb-10 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-teal-400">
-                    Technical Skills
-                </h2>
+        <section id="skills" className="bg-[#0a0a0b] py-24 text-white">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+                <h2 className="text-3xl font-medium text-neutral-100 sm:text-4xl">Skills</h2>
+                <p className="mt-3 max-w-xl text-neutral-400">The tools I reach for across web, API and mobile work.</p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-                    {resume.skills.map((skill, i) => {
+                <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3 md:grid-cols-5">
+                    {resume.skills.map((skill) => {
                         const Icon = skill.icon;
                         return (
-                            <motion.div
-                                key={i}
-                                whileHover={{scale: 1.05}}
-                                className="select-none flex gap-2 align-middle items-center justify-center bg-gradient-to-tr from-gray-800 to-gray-900 border border-blue-600/20 rounded-xl px-4 py-6 text-sm sm:text-base font-medium text-blue-200 hover:border-blue-500 transition"
-                            >
-                                <Icon size={28} style={{color: skill.color}}/>
+                            <li key={skill.name}
+                                className="flex items-center gap-3 bg-[#141415] px-5 py-5 text-sm text-neutral-300 transition-colors hover:bg-[#1a1a1c]">
+                                <Icon size={18} className="shrink-0 text-neutral-500" aria-hidden/>
                                 {skill.name}
-                            </motion.div>
+                            </li>
                         );
                     })}
-                </div>
-            </motion.div>
+                </ul>
+            </div>
         </section>
     );
 }
