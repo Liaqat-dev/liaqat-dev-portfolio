@@ -29,14 +29,14 @@ export default function Hero() {
                         >
                             See projects
                         </a>
-                        <a
-                            href="/resume.pdf"
-                            download
-                            className="flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-400"
+                        <button
+                            type="button"
+                            disabled
+                            className="flex cursor-not-allowed items-center gap-2 text-sm text-neutral-600"
                         >
                             <LuDownload size={16}/>
                             Download resume
-                        </a>
+                        </button>
                     </div>
                 </motion.div>
             </div>
